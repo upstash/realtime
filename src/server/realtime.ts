@@ -294,7 +294,7 @@ class RealtimeBase<T extends Opts> {
       const schema = findSchema(pathParts)
 
       if (schema) {
-        z.parse(schema, data)
+        data = z.parse(schema, data)
       }
 
       if (!this._redis) {

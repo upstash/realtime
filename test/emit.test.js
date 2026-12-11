@@ -97,6 +97,16 @@ test("validates against the schema before touching Redis", async () => {
   expect(calls).toHaveLength(0)
 })
 
+test("emits the data as the schema parsed it", async () => {
+  const { calls, realtime } = setup({
+    schema: { message: z.object({ text: z.string(), lang: z.string().default("en") }) },
+  })
+
+  await realtime.emit("message", { text: "hi", email: "a@example.com" })
+
+  expect(calls[0][3][0]).toBe('{"text":"hi","lang":"en"}')
+})
+
 test("does not mistake a payload for a missing-script error", async () => {
   // The SDK quotes the failed command, payload included, in its error message.
   const error = new Error(
